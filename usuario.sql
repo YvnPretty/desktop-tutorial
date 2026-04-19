@@ -1,8 +1,12 @@
-CREATE DATABASE usuarios;
-USE usuarios;
+CREATE DATABASE IF NOT EXISTS visitas_db;
+USE visitas_db;
 
-CREATE TABLE usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE
-);
+CREATE TABLE visitas (
+   id INT PRIMARY KEY AUTO_INCREMENT,
+   nombre_completo VARCHAR(100) NOT NULL,
+   persona_visitada VARCHAR(100) NOT NULL,
+   fecha DATE NOT NULL,
+   hora_entrada TIME NOT NULL,
+   hora_salida TIME NULL,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
