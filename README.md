@@ -1,21 +1,35 @@
-# Tutorial de CRUD con PHP y HTML
+# CRUD de Control de Visitas (PHP + MySQL + POO)
 
-## Descripción
+Sistema web CRUD para registrar el ingreso y salida de visitantes en una institución.
 
-Este repositorio contiene un ejemplo sencillo de una aplicación CRUD (Crear, Leer, Actualizar, Eliminar) utilizando PHP y HTML. El objetivo de este proyecto es proporcionar una guía básica para entender cómo interactúan estas tecnologías para gestionar datos.
+## Tecnologías
+- PHP (Programación Orientada a Objetos)
+- MySQL / MariaDB
+- Bootstrap 5
 
-## Contenido
+## Estructura principal
+- `index.php`: listado, búsqueda y estado (Dentro/Fuera).
+- `create.php`: formulario de registro.
+- `store.php`: guarda nueva visita.
+- `edit.php`: formulario de edición.
+- `update.php`: actualiza datos y salida (solo si está en `NULL`).
+- `delete.php`: elimina registros con confirmación.
+- `db.php`: clase de conexión a base de datos.
+- `classes/Visita.php`: entidad del dominio.
+- `classes/VisitaRepository.php`: acceso a datos (CRUD).
+- `flash.php`: mensajes temporales de éxito/error por sesión.
+- `visitas.sql`: script de creación de tabla.
 
-*   **`index.html`**: Contiene el formulario para la creación de nuevos registros.
-*   **`create.php`**: Procesa los datos enviados desde el formulario de `index.html`.
+## Configuración rápida
+1. Crea la base de datos y tabla:
+   ```sql
+   SOURCE visitas.sql;
+   ```
+2. Ajusta credenciales en `db.php` si hace falta.
+3. Levanta tu servidor local (XAMPP, WAMP, Laragon o `php -S localhost:8000`).
+4. Abre `index.php`.
 
-## Uso
+## Regla de negocio incluida
+La `hora_salida` solo se puede registrar una vez:
+- Si ya tiene valor, el sistema la bloquea en interfaz y backend.
 
-1.  Abra el archivo `index.html` en su navegador.
-2.  Rellene los campos del formulario.
-3.  Haga clic en el botón "Crear".
-4.  El archivo `create.php` procesará la información y mostrará el resultado.
-
-## Próximos Pasos
-
-Este es solo el primer paso (Crear). Las funcionalidades de Leer, Actualizar y Eliminar se implementarán en futuras actualizaciones.
