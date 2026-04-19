@@ -1,21 +1,36 @@
-# Tutorial de CRUD con PHP y HTML
+# Sistema CRUD de Control de Visitantes (PHP + MySQL + POO)
 
-## Descripción
+Proyecto web CRUD para registrar y controlar el ingreso/salida de visitantes en una institución.
 
-Este repositorio contiene un ejemplo sencillo de una aplicación CRUD (Crear, Leer, Actualizar, Eliminar) utilizando PHP y HTML. El objetivo de este proyecto es proporcionar una guía básica para entender cómo interactúan estas tecnologías para gestionar datos.
+## Requisitos
+- PHP 8+
+- MySQL / MariaDB
+- Servidor local (XAMPP, Laragon, WAMP, etc.)
 
-## Contenido
+## Base de datos
+1. Crear BD y tabla ejecutando `usuario.sql`.
+2. Ajustar credenciales en `db.php` si es necesario.
 
-*   **`index.html`**: Contiene el formulario para la creación de nuevos registros.
-*   **`create.php`**: Procesa los datos enviados desde el formulario de `index.html`.
+## Estructura principal
+- `index.php`: listado de visitas + búsqueda
+- `create.php`: formulario para registrar visita
+- `store.php`: guarda una nueva visita
+- `edit.php`: formulario para editar/cerrar visita
+- `update.php`: actualiza el registro
+- `delete.php`: elimina un registro
+- `Visit.php`: clase de modelo con operaciones CRUD (POO)
+- `db.php`: clase de conexión a base de datos (POO)
 
-## Uso
+## Reglas implementadas
+- `hora_salida` inicia como `NULL` al crear.
+- Estado visual:
+  - 🟢 Dentro cuando `hora_salida` es `NULL`
+  - 🔴 Fuera cuando `hora_salida` tiene valor
+- Solo se permite registrar `hora_salida` una vez. Si ya tiene valor, el campo se bloquea.
+- Confirmación JavaScript antes de eliminar.
+- Mensajes flash de éxito/error usando sesión.
 
-1.  Abra el archivo `index.html` en su navegador.
-2.  Rellene los campos del formulario.
-3.  Haga clic en el botón "Crear".
-4.  El archivo `create.php` procesará la información y mostrará el resultado.
-
-## Próximos Pasos
-
-Este es solo el primer paso (Crear). Las funcionalidades de Leer, Actualizar y Eliminar se implementarán en futuras actualizaciones.
+## Ejecución rápida
+1. Coloca los archivos en tu servidor local.
+2. Abre `http://localhost/desktop-tutorial/index.php`.
+3. Registra, lista, edita y elimina visitas.
